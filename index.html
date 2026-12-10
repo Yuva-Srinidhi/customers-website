@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GasGo — book LPG, oxygen, nitrogen and CO2 cylinders online with same-day doorstep delivery. Track orders live and manage supply from one dashboard." />
+  <meta name="theme-color" content="#0c1c2c" />
+  <title>GasGo — Cylinder Booking & Delivery</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1c2c'/%3E%3Cpath d='M32 8c6 9 14 14 14 25a14 14 0 0 1-28 0c0-8 5-13 9-18 1 5 4 7 5 9 2-5 2-10 0-16z' fill='%23ff8a3d'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>🚚 Same-day delivery in 120+ cities</span>
+      <span class="topbar-right">24/7 customer support · <a href="#track">Track an order</a> · <a href="#supplier">Supplier dashboard</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="GasGo home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30"><rect x="1" y="1" width="30" height="30" rx="9" fill="#0c1c2c"/><path d="M16 5c3 5 7 8 7 14a7 7 0 0 1-14 0c0-4 2.5-6.5 4.5-9 .5 2.5 2 3.5 2.5 4.5 1-2.5 1-6 0-9.5z" fill="#ff8a3d"/></svg>
+        </span>
+        <span class="brand-name">Gas<span>Go</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home" data-route="home" class="nav-link active">Home</a>
+        <a href="#book" data-route="book" class="nav-link">Book cylinder</a>
+        <a href="#track" data-route="track" class="nav-link">Track order</a>
+        <a href="#orders" data-route="orders" class="nav-link">My orders</a>
+        <a href="#supplier" data-route="supplier" class="nav-link">Supplier</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#book" class="btn btn-primary btn-sm header-cta">Book now <span aria-hidden="true">→</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="dot"></span> Fast, verified doorstep gas delivery</span>
+            <h1>Gas cylinders, <span class="hl">delivered right on time.</span></h1>
+            <p class="hero-sub">Book LPG, oxygen, nitrogen or CO₂ cylinders in under 60 seconds. Pick a slot, pay your way, and follow your delivery live until it reaches your door.</p>
+            <div class="hero-actions">
+              <a href="#book" class="btn btn-primary btn-lg">Book a cylinder <span aria-hidden="true">→</span></a>
+              <a href="#track" class="btn btn-ghost btn-lg">Track my order</a>
+            </div>
+            <div class="hero-stats">
+              <div><strong>120+</strong><span>Cities served</span></div>
+              <div><strong>38 min</strong><span>Avg. dispatch</span></div>
+              <div><strong>4.9/5</strong><span>Customer rating</span></div>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-glow"></div>
+            <div class="cylinder">
+              <div class="cyl-cap"></div>
+              <div class="cyl-valve"></div>
+              <div class="cyl-neck"></div>
+              <div class="cyl-body">
+                <div class="cyl-label"><span>GasGo</span><small>CLEAN ENERGY</small></div>
+                <div class="cyl-stripe"></div>
+              </div>
+              <div class="cyl-base"></div>
+            </div>
+            <div class="float-card card-eta">
+              <span class="fc-icon">🛵</span>
+              <div><strong>Out for delivery</strong><small> arriving in ~24 min</small></div>
+            </div>
+            <div class="float-card card-order">
+              <span class="fc-icon green">✓</span>
+              <div><strong>Order confirmed</strong><small>Slot: 4:00 – 7:00 PM</small></div>
+            </div>
+            <div class="float-chip">Same-day available</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="trust-strip">
+          <div class="trust-item"><span>⚡</span><div><strong>Instant booking</strong><small>No calls, no waiting</small></div></div>
+          <div class="trust-item"><span>🛡️</span><div><strong>Certified cylinders</strong><small>Inspected &amp; sealed</small></div></div>
+          <div class="trust-item"><span>📍</span><div><strong>Live tracking</strong><small>Know your ETA</small></div></div>
+          <div class="trust-item"><span>💳</span><div><strong>Flexible payment</strong><small>UPI, card or cash</small></div></div>
+        </div>
+
+        <section class="section" id="products">
+          <div class="section-head">
+            <div>
+              <span class="section-tag">OUR CATALOGUE</span>
+              <h2>Choose the right cylinder</h2>
+              <p>Clear pricing, verified stock, and doorstep delivery for every need.</p>
+            </div>
+            <a href="#book" class="text-link">See all options →</a>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <section class="section how-section">
+          <div class="section-head center">
+            <span class="section-tag">HOW IT WORKS</span>
+            <h2>From booking to doorstep in 3 steps</h2>
+            <p>Designed to be the fastest way to get gas — for customers and suppliers alike.</p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-num">01</div>
+              <div class="step-ico">📝</div>
+              <h3>Book in seconds</h3>
+              <p>Select your cylinder, quantity, address and a delivery slot that works for you.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">02</div>
+              <div class="step-ico">🏭</div>
+              <h3>We prepare it</h3>
+              <p>Your nearest supplier confirms stock, seals the cylinder and assigns a delivery partner.</p>
+            </article>
+            <article class="step-card">
+              <div class="step-num">03</div>
+              <div class="step-ico">🏠</div>
+              <h3>Track &amp; receive</h3>
+              <p>Follow live status, get your ETA, and collect your cylinder with a digital receipt.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section split-section">
+          <div class="split-copy">
+            <span class="section-tag">BUILT FOR BOTH SIDES</span>
+            <h2>One platform. Happy customers, organised suppliers.</h2>
+            <p class="lead">Customers get a clean, quick booking experience. Suppliers get a live order queue, stock control and delivery assignments — all in one place.</p>
+            <ul class="check-list">
+              <li>Smart slot scheduling to avoid delivery clashes</li>
+              <li>Automatic order IDs and digital receipts</li>
+              <li>Low-stock alerts before you run out</li>
+              <li>Driver assignment with real-time status updates</li>
+            </ul>
+            <div class="split-actions">
+              <a href="#book" class="btn btn-primary">Book as a customer</a>
+              <a href="#supplier" class="btn btn-outline">Open supplier dashboard</a>
+            </div>
+          </div>
+          <div class="split-visual">
+            <div class="mini-dash">
+              <div class="mini-head"><span>Live orders</span><span class="live-pill">● LIVE</span></div>
+              <div class="mini-row"><span class="mini-badge orange">Packed</span><span>#GG-1003 · 14.2 kg × 2</span><strong>Ready</strong></div>
+              <div class="mini-row"><span class="mini-badge blue">In transit</span><span>#GG-1004 · 5 kg × 1</span><strong>24 min</strong></div>
+              <div class="mini-row"><span class="mini-badge green">Delivered</span><span>#GG-1005 · 19 kg × 3</span><strong>Done</strong></div>
+              <div class="mini-chart"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:64%"></i><i style="height:94%"></i><i style="height:72%"></i></div>
+              <div class="mini-foot">Today's fulfilment <strong>94%</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section coverage-section">
+          <div class="coverage-box">
+            <div>
+              <span class="section-tag">NOW DELIVERING</span>
+              <h2>Coverage near you</h2>
+              <p>Fast dispatch from local supply partners in these cities — and growing every week.</p>
+            </div>
+            <div class="city-chips">
+              <span>Delhi</span><span>Mumbai</span><span>Bengaluru</span><span>Hyderabad</span><span>Chennai</span><span>Kolkata</span><span>Pune</span><span>Ahmedabad</span><span>Jaipur</span><span>Lucknow</span><span>Chandigarh</span><span>Kochi</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section faq-section">
+          <div class="section-head center">
+            <span class="section-tag">GOOD TO KNOW</span>
+            <h2>Frequently asked questions</h2>
+          </div>
+          <div class="faq-grid">
+            <details><summary>How quickly can I get a cylinder?</summary><p>Most orders in serviceable areas are dispatched within 38 minutes on average. Choose a same-day slot at checkout and we'll prioritise your booking.</p></details>
+            <details><summary>Can I track my delivery?</summary><p>Yes. Every booking gets an order ID. Enter it on the Track Order page to see live status, assigned driver and estimated arrival time.</p></details>
+            <details><summary>What payment methods are supported?</summary><p>You can pay on delivery in cash, or choose UPI/card at checkout. This demo records your preference without processing real payments.</p></details>
+            <details><summary>Are the cylinders certified?</summary><p>All supply partners are required to provide pressure-tested, sealed cylinders with valid certification. Please inspect the seal on delivery.</p></details>
+            <details><summary>Can I cancel or reschedule?</summary><p>You can cancel from My Orders any time before the order is out for delivery. For rescheduling, cancel and place a fresh booking for your new slot.</p></details>
+            <details><summary>Are you a gas supplier?</summary><p>Open the Supplier Dashboard to manage incoming orders, stock levels and delivery partners in real time.</p></details>
+          </div>
+        </section>
+
+        <section class="cta-band">
+          <div><h2>Need gas today? Let's get it moving.</h2><p>Takes less than a minute. No calls, no queues.</p></div>
+          <a href="#book" class="btn btn-light btn-lg">Book your cylinder →</a>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ BOOK ============ -->
+    <section class="page" id="book">
+      <div class="container page-head">
+        <span class="section-tag">BOOK A CYLINDER</span>
+        <h1>Fast, simple booking</h1>
+        <p>Fill in the details below. Your order summary updates as you go.</p>
+      </div>
+      <div class="container book-layout">
+        <form class="book-form card" id="bookingForm" novalidate>
+          <div class="form-section">
+            <h3><span class="form-step">1</span> Customer details</h3>
+            <div class="field-grid">
+              <div class="field full"><label for="custName">Full name *</label><input id="custName" name="name" type="text" placeholder="e.g. Ananya Sharma" autocomplete="name" required /><small class="err"></small></div>
+              <div class="field"><label for="custPhone">Mobile number *</label><input id="custPhone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" autocomplete="tel" required /><small class="err"></small></div>
+              <div class="field"><label for="custEmail">Email (optional)</label><input id="custEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" /><small class="err"></small></div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3><span class="form-step">2</span> Cylinder &amp; quantity</h3>
+            <div class="field-grid">
+              <div class="field"><label for="gasType">Gas type *</label><select id="gasType" name="gasType" required></select><small class="err"></small></div>
+              <div class="field"><label for="gasQty">Quantity *</label><input id="gasQty" name="qty" type="number" min="1" max="20" value="1" required /><small class="err"></small></div>
+            </div>
+            <div class="stock-hint" id="stockHint"></div>
+          </div>
+
+          <div class="form-section">
+            <h3><span class="form-step">3</span> Delivery details</h3>
+            <div class="field-grid">
+              <div class="field full"><label for="custAddress">Street address *</label><input id="custAddress" name="address" type="text" placeholder="House / flat number, street, area" autocomplete="street-address" required /><small class="err"></small></div>
+              <div class="field"><label for="custCity">City *</label><input id="custCity" name="city" type="text" placeholder="e.g. Bengaluru" autocomplete="address-level2" required /><small class="err"></small></div>
+              <div class="field"><label for="custPin">PIN code *</label><input id="custPin" name="pin" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" autocomplete="postal-code" required /><small class="err"></small></div>
+              <div class="field"><label for="deliveryDate">Delivery date *</label><input id="deliveryDate" name="date" type="date" required /><small class="err"></small></div>
+              <div class="field"><label for="deliverySlot">Time slot *</label><select id="deliverySlot" name="slot" required><option value="08:00 – 11:00">Morning · 8:00 – 11:00</option><option value="12:00 – 15:00">Afternoon · 12:00 – 15:00</option><option value="16:00 – 19:00" selected>Evening · 4:00 – 7:00</option></select><small class="err"></small></div>
+              <div class="field full"><label for="custLandmark">Landmark (optional)</label><input id="custLandmark" name="landmark" type="text" placeholder="Near metro station, opposite shop, etc." /></div>
+              <div class="field full"><label for="notes">Delivery instructions (optional)</label><textarea id="notes" name="notes" rows="2" placeholder="Gate code, floor, who to contact at delivery…"></textarea></div>
+            </div>
+            <label class="check-row"><input type="checkbox" id="priority" name="priority" /><span class="box"></span><span><strong>Priority handling</strong> — earlier dispatch window <em>(+₹49)</em></span></label>
+          </div>
+
+          <div class="form-section">
+            <h3><span class="form-step">4</span> Payment preference</h3>
+            <div class="payment-options">
+              <label class="pay-opt"><input type="radio" name="payment" value="Cash on delivery" checked /><span class="radio"></span><span><strong>Cash on delivery</strong><small>Pay the delivery partner</small></span></label>
+              <label class="pay-opt"><input type="radio" name="payment" value="UPI" /><span class="radio"></span><span><strong>UPI</strong><small>Pay via any UPI app</small></span></label>
+              <label class="pay-opt"><input type="radio" name="payment" value="Card" /><span class="radio"></span><span><strong>Card</strong><small>Debit or credit card</small></span></label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Confirm booking →</button>
+          <p class="form-note">🔒 This is a demo. No real payment is collected and your data stays in this browser.</p>
+        </form>
+
+        <aside class="summary-wrap">
+          <div class="summary-card card">
+            <h3>Order summary</h3>
+            <div class="sum-product">
+              <div class="sum-thumb" id="sumThumb">🛢️</div>
+              <div><strong id="sumProduct">LPG 14.2 kg</strong><small id="sumDesc">Standard domestic cylinder</small></div>
+            </div>
+            <div class="sum-rows">
+              <div><span>Quantity</span><strong id="sumQty">1 × ₹1,150</strong></div>
+              <div><span>Delivery date</span><strong id="sumDate">—</strong></div>
+              <div><span>Time slot</span><strong id="sumSlot">Evening · 4:00 – 7:00</strong></div>
+              <div><span>Delivery to</span><strong id="sumAddress">Add your address</strong></div>
+            </div>
+            <div class="sum-bill">
+              <div><span>Subtotal</span><span id="sumSubtotal">₹1,150</span></div>
+              <div><span>Delivery</span><span class="free">FREE</span></div>
+              <div id="priorityRow" class="hidden"><span>Priority handling</span><span id="sumPriority">₹49</span></div>
+              <div class="sum-total"><span>Total</span><strong id="sumTotal">₹1,150</strong></div>
+            </div>
+            <div class="sum-help">Need help? <a href="#home">Chat with support</a></div>
+          </div>
+          <div class="summary-note">⚡ Average dispatch time is 38 minutes in your area.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ TRACK ============ -->
+    <section class="page" id="track">
+      <div class="container page-head">
+        <span class="section-tag">LIVE ORDER STATUS</span>
+        <h1>Track your delivery</h1>
+        <p>Enter the order ID from your confirmation, or the mobile number used at booking.</p>
+      </div>
+      <div class="container track-layout">
+        <div class="card track-search">
+          <label for="trackInput">Order ID or mobile number</label>
+          <div class="track-input-row">
+            <input id="trackInput" type="text" placeholder="e.g. GG-2026-1004 or 9876543210" autocomplete="off" />
+            <button id="trackBtn" class="btn btn-primary">Track order</button>
+          </div>
+          <div id="trackError" class="track-error hidden"></div>
+          <div class="demo-links">Try a sample: <button class="link-btn" data-demo-order="GG-2026-1004">GG-2026-1004</button> · <button class="link-btn" data-demo-order="GG-2026-1001">GG-2026-1001</button></div>
+        </div>
+        <div id="trackResult" class="track-result"></div>
+      </div>
+    </section>
+
+    <!-- ============ MY ORDERS ============ -->
+    <section class="page" id="orders">
+      <div class="container page-head">
+        <span class="section-tag">YOUR BOOKINGS</span>
+        <h1>My orders</h1>
+        <p>All bookings made in this browser, newest first.</p>
+      </div>
+      <div class="container">
+        <div class="orders-toolbar"><span id="orderCount">0 orders</span><a href="#book" class="btn btn-primary btn-sm">+ New booking</a></div>
+        <div id="ordersList" class="orders-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ SUPPLIER ============ -->
+    <section class="page" id="supplier">
+      <div class="container page-head supplier-head">
+        <div><span class="section-tag">SUPPLIER WORKSPACE</span><h1>Delivery control center</h1><p>Manage the order queue, stock and your delivery fleet.</p></div>
+        <div class="demo-badge">● Demo data · saved in this browser</div>
+      </div>
+      <div class="container">
+        <div id="kpiRow" class="kpi-row"></div>
+
+        <div class="dashboard-grid">
+          <div class="card dash-main">
+            <div class="dash-head"><h2>Order queue</h2><div class="filters" id="orderFilters"></div></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Order</th><th>Customer</th><th>Item</th><th>Slot</th><th>Status</th><th>Action</th></tr></thead><tbody id="ordersTableBody"></tbody></table></div>
+          </div>
+          <div class="dash-side">
+            <div class="card side-card"><div class="dash-head"><h2>Stock levels</h2><span class="muted">units ready</span></div><div id="stockBody" class="stock-list"></div></div>
+            <div class="card side-card"><div class="dash-head"><h2>Delivery partners</h2><span class="muted" id="driverCount"></span></div><div id="driverList" class="driver-list"></div></div>
+          </div>
+        </div>
+
+        <div class="card activity-card"><div class="dash-head"><h2>Live activity</h2><span class="muted">Latest updates</span></div><div id="activityList" class="activity-list"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="brand" href="#home"><span class="brand-name">Gas<span>Go</span></span></a><p>Booking and delivery made simple for every home and every supplier.</p></div>
+      <div><h4>Explore</h4><a href="#book">Book cylinder</a><a href="#track">Track order</a><a href="#orders">My orders</a><a href="#supplier">Supplier dashboard</a></div>
+      <div><h4>Support</h4><a href="#home">Help centre</a><a href="#home">Safety guide</a><a href="#home">Contact us</a><a href="#home">Coverage cities</a></div>
+      <div><h4>Safety first</h4><p>Always check the seal and valve before use. Keep cylinders upright in a ventilated area.</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> GasGo. Demo project.</span><span>Built for speed, clarity and reliability.</span></div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <div id="modalBody"></div>
+      <div class="modal-actions"><button id="modalSecondary" class="btn btn-ghost">Close</button><button id="modalPrimary" class="btn btn-primary">OK</button></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
